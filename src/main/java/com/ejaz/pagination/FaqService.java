@@ -15,7 +15,7 @@ public class FaqService {
 
 
 
-    public List<Faq> getAllFaqs(Pageable pageRequest, String search) {
+    public List<Faq> getAllFaqs(Pageable pageRequest,Long id,String question,String answer, String category ) {
 
 //        if(search == null) {
 //            return  faqRepository.findAll(pageRequest).getContent();
@@ -23,7 +23,8 @@ public class FaqService {
 //        else {
 //            return faqRepository.findByCategory(search, pageRequest).getContent();
 //        }
-        Specification<Faq> spec = FaqSpecification.getSpecification(search);
+//        Specification<Faq> spec = FaqSpecification.getSpecification(search);
+        Specification<Faq> spec = FaqSpecification.getSpecification(id,question,answer,category);
 
        return faqRepository.findAll(spec , pageRequest).getContent();
 

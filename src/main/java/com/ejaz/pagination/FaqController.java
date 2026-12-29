@@ -24,7 +24,12 @@ public class FaqController {
             @RequestParam(required = false,defaultValue = "5") int pageSize,
             @RequestParam(required = false,defaultValue = "id")  String sortBy,
             @RequestParam(required = false,defaultValue = "ASC")  String sortDir,
-            @RequestParam(required = false) String search
+            @RequestParam(required = false) Long id,
+            @RequestParam(required = false) String question,
+            @RequestParam(required = false) String answer,
+            @RequestParam(required = false) String category
+
+//            @RequestParam(required = false) String search - this is only for search
     ) {
 
         Sort sort = null;
@@ -38,7 +43,7 @@ public class FaqController {
 
         Pageable pageRequest = PageRequest.of(pageNo-1, pageSize, sort);
 
-        return faqService.getAllFaqs(pageRequest, search);
+        return faqService.getAllFaqs(pageRequest, id,question,answer,category);
 
     }
 }
